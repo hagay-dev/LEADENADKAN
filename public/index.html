@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NadlanNation | Lead Management 2026</title>
+<meta name="claude:search" content="מערכת לניהול לידים שנאספו בכנסי נדל״ן, עם דשבורד נתונים, לשוניות לפי כנס, טבלה ותצוגת Kanban, שינוי סטטוס ושיוך מטפל ישירות מהטבלה, כרטיס לקוח מורחב, סינון וחיפוש. כולל ייבוא לידים מטקסט חופשי או מקובץ Excel וייצוא ל־CSV. CRM קל בעיצוב עתידני בהיר בגווני לבן ותכלת, בעברית.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FFFFFF;--bg2:#F2F8FD;--sky:#E4F3FC;--line:rgba(11,110,180,.15);--line2:rgba(11,110,180,.32);--ink:#0B1A33;--mu:#55657F;--cy:#0A9E9A;--cy2:#0B78D0;--red:#E11D48;--amb:#B26A00;
+--s-new:#2563EB;--s-wait:#6B7280;--s-work:#EA7A0C;--s-meet:#7C3AED;--s-quote:#0891B2;--s-won:#16A34A;--s-lost:#DC2626;
+--disp:"Rubik","Segoe UI",Arial,sans-serif;--body:"Rubik","Segoe UI",Arial,sans-serif;--num:"Exo 2","Rubik",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.55 var(--body);background:var(--bg);overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1100px 560px at 90% -10%,rgba(34,184,240,.16),transparent 60%),radial-gradient(900px 500px at 0% 105%,rgba(10,158,154,.10),transparent 60%),linear-gradient(rgba(80,190,255,.07) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(80,190,255,.07) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(180deg,#fff,#F3FAFE)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px;border-radius:8px}
+.wrap{max-width:1320px;margin:0 auto;padding:22px 18px 80px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;align-items:center;justify-content:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.logos{display:flex;align-items:center;gap:14px;padding:10px 16px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px -16px rgba(11,60,120,.35)}
+.logos img{display:block;height:30px;width:auto}
+.logos .y{height:32px}
+.logos i{width:1px;height:26px;background:var(--line2)}
+.sync[hidden]{display:none!important}
+.sync{margin-inline-start:auto;display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--mu);padding:7px 12px;border-radius:999px;background:var(--bg2);border:1px solid var(--line)}
+.sync b{width:8px;height:8px;border-radius:50%;background:var(--mu)}
+.sync.ok b{background:var(--cy);box-shadow:0 0 8px var(--cy)}.sync.ok{color:#08706d}
+.sync.warn b{background:var(--amb)}.sync.warn{color:var(--amb)}
+.sync.err b{background:var(--red)}.sync.err{color:var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-bottom:18px;direction:ltr}
+.hero>*{direction:rtl}
+.ttl{direction:ltr;text-align:left}
+.ttl .sub{direction:rtl;text-align:left}
+.tag{display:inline-flex;align-items:center;gap:8px;font:700 13px/1 var(--num);letter-spacing:.08em;color:var(--cy);padding:7px 12px;border:1px solid var(--line2);border-radius:999px;background:rgba(10,158,154,.06)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{margin:12px 0 6px;font:800 clamp(30px,5.4vw,58px)/1.04 var(--num);letter-spacing:0;direction:ltr;text-align:left;background:linear-gradient(90deg,var(--cy) 0%,var(--cy2) 35%,var(--ink) 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 span{font-weight:500;opacity:.9}
+.sub{color:var(--mu);margin:0;max-width:66ch}
+.hbtns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:1px solid var(--line2);background:#fff;padding:8px 14px;border-radius:12px;font-weight:700;font-size:14.5px;transition:border-color .2s,box-shadow .2s,transform .15s;white-space:nowrap}
+.btn:hover{border-color:var(--cy);box-shadow:0 0 16px rgba(10,158,154,.18)}
+.btn:active{transform:translateY(1px)}
+.btn.pr{background:linear-gradient(135deg,var(--cy),var(--cy2));color:#fff;border-color:transparent}
+.btn.dg{background:var(--red);color:#fff;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+.btn svg{width:17px;height:17px;flex:none}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.hbtns{order:2}}
+</style>
+<div class="top">
+  <div class="logos"><img src="assets/treedis.png" alt="Treedis"><i></i><img class="y" src="assets/yad2.png" alt="יד2"></div>
+  <div class="sync" id="sync" hidden><b></b><span></span></div>
+</div>
+<header class="hero">
+  <div class="ttl">
+    <span class="tag"><i></i>NADLANNATION · 21–23.12.2026</span>
+    <h1>NadlanNation <span>|</span> Lead Management 2026</h1>
+    <p class="sub">כל הלידים מכנסי רחובות, חיפה ותל אביב במקום אחד: מי מטפל, מה הסטטוס ומה הצעד הבא.</p>
+  </div>
+  <div class="hbtns">
+    <button class="btn" type="button" id="b-team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>מטפלים</button>
+    <button class="btn" type="button" id="b-import"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 12-4-4m4 4 4-4M4 17v3h16v-3"/></svg>ייבוא לידים</button>
+    <button class="btn" type="button" id="b-csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0-12-4 4m4-4 4 4M4 17v3h16v-3"/></svg>ייצוא CSV</button>
+    <button class="btn" type="button" id="b-file" title="שמירת קובץ אתר עם כל העדכונים"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8M8 21v-7h8v7"/></svg>שמירת קובץ</button>
+    <button class="btn pr" type="button" id="b-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>ליד חדש</button>
+  </div>
+</header>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;box-shadow:0 8px 24px -16px rgba(11,60,120,.3);position:relative;overflow:hidden;animation:rise .5s ease both}
+.kpi::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:var(--c,linear-gradient(90deg,var(--cy),var(--cy2)))}
+.kpi b{display:block;font:800 clamp(28px,3.2vw,38px)/1.05 var(--num);color:var(--ink)}
+.kpi span{display:block;font-size:14px;font-weight:700}
+.kpi small{display:block;font-size:12.5px;color:var(--mu);line-height:1.35;margin-top:2px}
+.kpi .meter{height:6px;border-radius:9px;background:var(--sky);margin-top:8px;overflow:hidden}
+.kpi .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--cy2));border-radius:9px;transition:width .6s ease}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:1060px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi:last-child{grid-column:span 2}}
+@media(max-width:520px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi:last-child{grid-column:1/-1}.kpi{padding:12px}.kpi small{display:none}.wrap{padding:14px 12px 60px}.bar{margin:0 -12px 14px;padding:10px 12px}.logos img{height:24px}.logos .y{height:26px}h1{font-size:28px}.tag{font-size:11.5px}.grp-h .dt{font-size:13px}}
+</style>
+<section class="kpis" id="kpis" aria-label="נתונים מרכזיים"></section>
+
+<style>
+.bar{position:sticky;top:0;z-index:30;margin:0 -18px 16px;padding:10px 18px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);overflow-x:auto;max-width:100%}
+.tab{border:0;background:transparent;padding:8px 14px;border-radius:10px;color:var(--mu);font-weight:700;white-space:nowrap;min-height:40px;transition:background .2s,color .2s}
+.tab small{font:600 12px var(--num);margin-inline-start:6px;opacity:.75}
+.tab.on{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2),0 4px 12px -8px rgba(11,60,120,.4)}
+.views{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);margin-inline-start:auto}
+.search{flex:1 1 220px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0 12px;min-height:44px}
+.search input{border:0;background:transparent;outline:none;width:100%;font-size:16px}
+.search svg{width:17px;height:17px;color:var(--mu);flex:none}
+.sel{border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 10px;min-height:44px;font-size:15px;max-width:100%}
+.chip{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:999px;font-size:14px;font-weight:700;color:var(--mu);min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.chip.on{color:var(--red);border-color:var(--red);background:rgba(225,29,72,.07)}
+.clr{border:0;background:transparent;color:var(--cy2);font-weight:700;font-size:14px;min-height:44px;padding:0 6px}
+@media(max-width:640px){.sel{flex:1 1 45%}.views{margin-inline-start:0;width:100%}.views .tab{flex:1}.tabs{width:100%}.bar{position:relative}.search{flex-basis:100%}}
+@media(max-width:520px){.bar{margin:0 -12px 14px;padding:10px 12px}}
+@media(max-width:820px){.hbtns{width:100%}.hbtns .btn{flex:1 1 40%}.top .sync{margin-inline-start:0;width:100%;justify-content:center}.logos{margin-inline:auto}}
+</style>
+<div class="bar"><div class="bar-in">
+  <div class="row">
+    <div class="tabs" id="tabs" role="tablist" aria-label="כנסים"></div>
+    <div class="views" role="tablist" aria-label="תצוגה">
+      <button class="tab on" type="button" data-view="table" role="tab">טבלה</button>
+      <button class="tab" type="button" data-view="report" role="tab">סטטוסים ולו״ז</button>
+      <button class="tab" type="button" data-view="kanban" role="tab">Kanban</button>
+      <button class="tab" type="button" data-view="stats" role="tab">התפלגות</button>
+    </div>
+  </div>
+  <div class="row">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="חיפוש חופשי: שם, חברה, טלפון, הערות…" aria-label="חיפוש חופשי"></label>
+    <select class="sel" id="f-owner" aria-label="סינון לפי מטפל"></select>
+    <select class="sel" id="f-status" aria-label="סינון לפי סטטוס"></select>
+    <select class="sel" id="f-pot" aria-label="סינון לפי פוטנציאל"></select>
+    <button class="chip" type="button" id="f-urg" aria-pressed="false">🔥 דחופים בלבד</button>
+    <button class="clr" type="button" id="f-clear">ניקוי סינון</button>
+  </div>
+</div></div>
+
+<style>
+main{animation:rise .4s ease both}
+.tbl-wrap{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 36px -24px rgba(11,60,120,.4);overflow:hidden}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14.5px}
+th{background:#F7FBFE;text-align:start;font-size:12.5px;color:var(--mu);font-weight:700;padding:10px;border-bottom:1px solid var(--line2);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tbody tr{cursor:pointer;transition:background .15s;animation:rise .4s ease both}
+tr.og td{border-top:2px solid var(--line2)}
+td.ow,td.stt{width:1%;white-space:nowrap}
+@media(max-width:600px){.tbl-wrap table,.tbl-wrap tbody{display:block}.tbl-wrap thead{display:none}.tbl-wrap tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) auto;gap:6px 8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}.tbl-wrap tr.og{border-top:2px solid var(--line2)}.tbl-wrap tr.og td{border-top:0}.tbl-wrap td{border:0;padding:0;width:auto}.tbl-wrap td:first-child{grid-column:3;grid-row:1}.tbl-wrap td.nm{grid-column:1/3;grid-row:1}.tbl-wrap td.ow{grid-column:1;grid-row:2}.tbl-wrap td.stt{grid-column:2/4;grid-row:2}.tbl-wrap .ss{width:100%;max-width:none;font-size:13.5px}td.nm b{white-space:normal}tbody tr.urg td:first-child{box-shadow:none!important}tbody tr.urg{box-shadow:inset -4px 0 0 var(--red)}.tab small.d{display:none}.tab{padding:8px 11px}}
+tbody tr:hover{background:rgba(10,158,154,.05)}
+tbody tr.urg td:first-child{box-shadow:inset -4px 0 0 var(--red)}
+td.nm b{display:block;font-weight:700;white-space:nowrap}
+td.nm small{color:var(--mu);font-size:12.5px}
+.ltr{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.clip{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ss{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;padding:6px 26px 6px 12px;font-size:13px;font-weight:700;min-height:34px;cursor:pointer;background:var(--sb) no-repeat left 9px center/10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2355657F' stroke-width='1.6'/%3E%3C/svg%3E");color:var(--sc)}
+.ss.ow{--sb:var(--bg2);--sc:var(--ink);border:1px solid var(--line);font-weight:600}
+.pot{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;white-space:nowrap}
+.pot i{width:9px;height:9px;border-radius:50%}
+.pot.h i{background:var(--cy);box-shadow:0 0 6px var(--cy)}.pot.m i{background:var(--amb)}.pot.l i{background:#A3B0C2}
+.fu.late{color:var(--red);font-weight:700}.fu.today{color:var(--amb);font-weight:700}
+.flag{border:0;background:transparent;width:36px;height:36px;border-radius:10px;font-size:17px;opacity:.28;filter:grayscale(1);transition:all .2s}
+.flag.on{opacity:1;filter:none;background:rgba(225,29,72,.08)}
+.flag:hover{opacity:.8}
+.empty{padding:40px 20px;text-align:center;color:var(--mu)}
+.empty b{display:block;font:700 22px/1.2 var(--disp);color:var(--ink);margin-bottom:6px}
+.empty .btn{margin:14px 4px 0}
+.grp{margin-bottom:26px;animation:rise .45s ease both}
+.grp-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.grp-h h2{margin:0;font:700 clamp(22px,3vw,28px)/1.1 var(--disp)}
+.grp-h .dt{font:700 16px/1 var(--num);color:var(--cy);padding:6px 11px;border:1px solid var(--line2);border-radius:10px;background:rgba(10,158,154,.07)}
+.grp-h .c{color:var(--mu);font-size:14px}.grp-h .c b{font-family:var(--num);color:var(--ink)}
+.cnt-line{display:flex;gap:10px;align-items:center;color:var(--mu);font-size:14px;margin:0 0 10px}
+.cnt-line b{font-family:var(--num);color:var(--ink)}
+</style>
+<p class="cnt-line" id="cntline"></p>
+<main id="view"></main>
+
+<style>
+.kb{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:10px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}
+.col{background:rgba(242,248,253,.9);border:1px solid var(--line);border-radius:16px;padding:10px;min-height:240px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;transition:background .2s,box-shadow .2s}
+.col.over{background:rgba(10,158,154,.08);box-shadow:inset 0 0 0 2px var(--cy)}
+.col-h{display:flex;align-items:center;gap:8px;font-weight:700;padding:2px 4px 6px;border-bottom:3px solid var(--sc)}
+.col-h i{width:10px;height:10px;border-radius:50%;background:var(--sc)}
+.col-h b{margin-inline-start:auto;font:700 12px var(--num);color:var(--mu)}
+.kc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px;cursor:grab;box-shadow:0 6px 16px -12px rgba(11,60,120,.4);transition:transform .15s,box-shadow .15s;border-inline-start:4px solid var(--sc)}
+.kc:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(11,60,120,.45)}
+.kc.urg{box-shadow:0 0 0 2px rgba(225,29,72,.35),0 6px 16px -12px rgba(11,60,120,.4)}
+.kc b{display:block;font-weight:700}
+.kc small{display:block;color:var(--mu);font-size:13px}
+.kc .meta{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:6px;font-size:12.5px;color:var(--mu);align-items:center}
+.kc .nx{margin-top:6px;font-size:13px;background:var(--bg2);border-radius:8px;padding:5px 8px}
+.rp{display:grid;gap:14px}
+.rs{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 14px 36px -24px rgba(11,60,120,.4);animation:rise .4s ease both}
+.rs-h{display:flex;align-items:center;gap:10px;padding:12px 16px;background:color-mix(in srgb,var(--sc) 10%,#fff);border-bottom:2px solid var(--sc)}
+.rs-h i{width:11px;height:11px;border-radius:50%;background:var(--sc)}
+.rs-h b{font-weight:700;font-size:17px;color:var(--sc)}
+.rs-h span{margin-inline-start:auto;font:700 15px var(--num);color:var(--ink)}
+.ri{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.6fr) auto;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14.5px}
+.ri:last-child{border-bottom:0}.ri:hover{background:rgba(10,158,154,.05)}
+.ri b{font-weight:700}.ri small{display:block;color:var(--mu);font-size:12.5px}
+.ri .nt{color:var(--mu)}
+.tl{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 14px 36px -24px rgba(11,60,120,.4)}
+.tl h3{margin:0 0 8px;font:700 19px/1.2 var(--disp)}
+.tl .ri{grid-template-columns:auto minmax(0,1.4fr) minmax(0,.8fr) minmax(0,1.6fr);padding:8px 0}
+.tl .dd{font:700 14px var(--num);color:var(--cy2);min-width:64px}
+@media(max-width:700px){.ri{grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.ri .cf{display:none}.ri .nt{grid-column:1/-1;font-size:13px}.ri .ow{text-align:start}.tl .ri{grid-template-columns:auto minmax(0,1fr) auto}}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px}
+.pane{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 14px 36px -24px rgba(11,60,120,.4)}
+.pane h3{margin:0 0 12px;font:700 21px/1.2 var(--disp)}
+.br{display:grid;grid-template-columns:minmax(90px,30%) minmax(0,1fr) auto;gap:10px;align-items:center;margin-bottom:9px;font-size:14px}
+.br .tr{height:12px;border-radius:9px;background:var(--sky);overflow:hidden;display:flex}
+.br .tr i{display:block;height:100%;transition:width .6s ease}
+.br b{font:700 13px var(--num)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--mu);margin-top:10px}
+.leg span{display:inline-flex;align-items:center;gap:5px}.leg i{width:9px;height:9px;border-radius:3px}
+</style>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(15,30,60,.32);backdrop-filter:blur(4px);z-index:60;display:flex;justify-content:flex-start;animation:fade .2s ease}
+.scrim.c{justify-content:center;align-items:center;padding:16px}
+@keyframes fade{from{opacity:0}}
+.drawer{background:#fff;width:min(560px,100%);height:100%;overflow:auto;padding:20px;box-shadow:20px 0 60px -20px rgba(11,40,90,.35);animation:slide .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes slide{from{transform:translateX(-40px);opacity:0}}
+.modal{background:#fff;border:1px solid var(--line2);border-radius:20px;width:min(760px,100%);padding:20px;max-height:92vh;overflow:auto;box-shadow:0 30px 70px -20px rgba(11,40,90,.35);animation:rise .25s ease}
+.modal.sm{width:min(460px,100%)}
+.mh{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+.mh h3{margin:0;font:700 24px/1.2 var(--disp);flex:1}
+.mh p{margin:4px 0 0;color:var(--mu);font-size:14px}
+.x{width:40px;height:40px;border:0;background:var(--bg2);border-radius:10px;font-size:20px;line-height:1;flex:none}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.fd{display:flex;flex-direction:column;gap:4px}
+.fd.w{grid-column:1/-1}
+.fd label{font-size:13px;font-weight:700;color:var(--mu)}
+.fd input,.fd select,.fd textarea{border:1px solid var(--line);background:var(--bg2);border-radius:10px;padding:9px 11px;width:100%;font-size:16px;min-height:44px}
+.fd textarea{min-height:80px;resize:vertical}
+.fd input:focus,.fd select:focus,.fd textarea:focus{border-color:var(--cy);outline:none;box-shadow:0 0 0 3px rgba(10,158,154,.15)}
+.ma{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;align-items:center}
+.ma .sp{flex:1}
+.err{color:var(--red);font-size:14px;min-height:1.2em;margin-top:8px}
+.card-top{background:linear-gradient(135deg,rgba(10,158,154,.08),rgba(11,120,208,.08));border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}
+.card-top .qs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.card-top .qs a,.card-top .qs span{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}
+.meta2{color:var(--mu);font-size:12.5px;margin-top:12px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.imp-tabs{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);margin-bottom:12px;width:max-content;max-width:100%}
+.drop{border:2px dashed var(--line2);border-radius:16px;padding:26px;text-align:center;color:var(--mu);background:var(--bg2);transition:all .2s}
+.drop.over{border-color:var(--cy);background:rgba(10,158,154,.07)}
+.drop b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px;margin:12px 0}
+.map .fd select{min-height:40px;font-size:14px;padding:6px 8px}
+.prev{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:12px;font-size:13px}
+.prev th{font-size:12px}
+.note{font-size:13.5px;color:var(--mu);margin:8px 0 0}
+.team-row{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.team-row b{flex:1}
+.team-row small{color:var(--mu);font:700 12px var(--num)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--cy),var(--cy2));color:#fff;padding:11px 20px;border-radius:999px;font-weight:700;z-index:80;animation:rise .25s ease;max-width:90vw;text-align:center}
+.foot{margin-top:28px;color:var(--mu);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 18px}
+</style>
+<footer class="foot" id="foot"></footer>
+<div id="modal"></div><div id="toast"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script>
+{
+const RAW = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+const CONFS = [{ k: "rehovot", n: "רחובות", d: "21.12" }, { k: "haifa", n: "חיפה", d: "22.12" }, { k: "tlv", n: "תל אביב", d: "23.12" }];
+const STATUS = [
+  { k: "new", n: "ליד חדש", c: "--s-new" }, { k: "wait", n: "ממתין לפולו אפ", c: "--s-wait" }, { k: "work", n: "בטיפול", c: "--s-work" },
+  { k: "meet", n: "נקבעה פגישה", c: "--s-meet" }, { k: "quote", n: "נשלחה הצעת מחיר", c: "--s-quote" }, { k: "won", n: "עסקה נסגרה", c: "--s-won" }, { k: "lost", n: "לא רלוונטי", c: "--s-lost" }];
+const POT = [{ k: "high", n: "גבוה", c: "h" }, { k: "mid", n: "בינוני", c: "m" }, { k: "low", n: "נמוך", c: "l" }];
+const FIELDS = [
+  ["name", "שם הליד"], ["company", "חברה / יזם"], ["role", "תפקיד"], ["phone", "טלפון"], ["email", "מייל"], ["conf", "כנס"], ["owner", "מטפל"],
+  ["interest", "תחום התעניינות"], ["potential", "פוטנציאל"], ["status", "סטטוס"], ["followup", "תאריך פולואפ"], ["notes", "הערות"], ["next", "הפעולה הבאה"], ["urgent", "דחוף"]];
+const SYN = {
+  name: ["שם", "שם הליד", "שם מלא", "איש קשר", "name", "full name", "contact", "שם פרטי"], company: ["חברה", "שם החברה", "יזם", "חברה / יזם", "חברה/יזם", "company", "organization", "ארגון", "משרד"],
+  role: ["תפקיד", "role", "title", "job title", "position"], phone: ["טלפון", "נייד", "פלאפון", "phone", "mobile", "tel", "מספר טלפון", "טל"],
+  email: ["מייל", "אימייל", "דוא\"ל", "דואל", "email", "e-mail", "mail", "כתובת מייל"], conf: ["כנס", "אירוע", "מיקום", "עיר", "conference", "event", "location"],
+  owner: ["מטפל", "אחראי", "שיוך", "נציג", "owner", "assignee", "מטפל מטעם treedis"], interest: ["תחום", "תחום התעניינות", "התעניינות", "interest", "מוצר", "נושא"],
+  potential: ["פוטנציאל", "פוטנציאל עסקי", "potential", "priority", "עדיפות"], status: ["סטטוס", "סטטוס טיפול", "status", "מצב"],
+  followup: ["פולואפ", "תאריך פולואפ", "follow up", "followup", "follow-up", "תאריך"], notes: ["הערות", "הערה", "notes", "note", "comments"],
+  next: ["הפעולה הבאה", "פעולה הבאה", "צעד הבא", "next", "next step", "next action"], urgent: ["דחוף", "urgent"]};
+const IC = { phone: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>', mail: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>' };
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const sOf = k => STATUS.find(s => s.k === k) || STATUS[0];
+const pOf = k => POT.find(p => p.k === k);
+const cOf = k => CONFS.find(c => c.k === k);
+const uid = () => "L" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const fmtD = s => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ""); return m ? `${m[3]}.${m[2]}.${m[1].slice(2)}` : (s || ""); };
+const norm = s => String(s ?? "").trim().toLowerCase().replace(/[\s_\-:]+/g, " ");
+
+let leads = new Map(), team = [], db = null, dl = null, sample = null, live = false, loaded = false;
+const LKEY = "nn-leads-local";
+const ui = { conf: "all", view: "table", q: "", owner: "", status: "", pot: "", urg: false, sort: "upd" };
+try { const v = JSON.parse(localStorage.getItem("nn-ui") || "{}"); if (v.view) ui.view = v.view; if (v.conf) ui.conf = v.conf; } catch (e) {}
+
+/* ---------- persistence ---------- */
+let lastErr = "";
+function setSync(cls, txt) { if (cls === "err") { if (txt !== lastErr) toast("השמירה לא הצליחה, נסו שוב בעוד רגע"); lastErr = txt; } else lastErr = ""; }
+function localSave() { if (live) return; try { localStorage.setItem(LKEY, JSON.stringify({ leads: [...leads.values()], team, ts: Date.now() })); } catch (e) {} }
+function localLoad() { try { const v = JSON.parse(localStorage.getItem(LKEY) || "null"); if (v) { leads = new Map((v.leads || []).map(l => [l.id, l])); team = v.team || []; } } catch (e) {} }
+let pend = 0;
+/* Vercel API backend */
+const KEYK = "nn-team-key";
+let teamKey = ""; try { teamKey = localStorage.getItem(KEYK) || ""; } catch (e) {}
+async function api(method, body, q) {
+  const r = await fetch("/api/state" + (q || ""), { method, headers: { "Content-Type": "application/json", "x-team-key": teamKey }, body: body ? JSON.stringify(body) : undefined, cache: "no-store" });
+  if (r.status === 401) { askKey(); throw Object.assign(new Error("auth"), { code: 401 }); }
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "error " + r.status);
+  return r.json();
+}
+let busy = 0, readonly = false;
+const SEED = {"leads": [{"company": "", "conf": "rehovot", "created": 1798008299000, "email": "", "followup": "", "id": "L001", "interest": "", "name": "אדיר קיסר", "next": "פולו אפ", "notes": "", "owner": "TREEDIS", "phone": "", "potential": "", "role": "", "status": "quote", "updated": 1798366389120, "urgent": false}, {"company": "", "conf": "rehovot", "created": 1798008298000, "email": "", "followup": "", "id": "L002", "interest": "", "name": "הראל אלרם", "next": "פולו אפ", "notes": "", "owner": "לירז", "phone": "", "potential": "", "role": "", "status": "meet", "updated": 1798366394294, "urgent": false}, {"company": "", "conf": "rehovot", "created": 1798008297000, "email": "", "followup": "", "id": "L003", "interest": "", "name": "בלו אושן", "next": "פולו אפ", "notes": "", "owner": "אוריאל", "phone": "", "potential": "", "role": "", "status": "won", "updated": 1798366397838, "urgent": false}, {"company": "", "conf": "rehovot", "created": 1798008296000, "email": "", "followup": "", "id": "L004", "interest": "", "name": "חג'ג'", "next": "פולו אפ", "notes": "במעקב", "owner": "ארזי", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366300000, "urgent": false}, {"company": "", "conf": "rehovot", "created": 1798008295000, "email": "", "followup": "", "id": "L005", "interest": "", "name": "פרשקובסקי", "next": "פולו אפ", "notes": "", "owner": "אוריאל", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366402125, "urgent": false}, {"company": "", "conf": "rehovot", "created": 1798008294000, "email": "", "followup": "", "id": "L006", "interest": "", "name": "נדב אהרוני", "next": "פולו אפ", "notes": "מעביר תאריך היום", "owner": "ארזי", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366300000, "urgent": false}, {"company": "", "conf": "rehovot", "created": 1798008293000, "email": "", "followup": "", "id": "L007", "interest": "", "name": "דר חן ואיתי גינדי", "next": "פולו אפ", "notes": "", "owner": "TREEDIS", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366391161, "urgent": false}, {"company": "", "conf": "haifa", "created": 1798008292000, "email": "", "followup": "", "id": "L008", "interest": "פרויקטים בפורטוגל", "name": "צפריר פיקס", "next": "פולו אפ", "notes": "", "owner": "TREEDIS", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366412936, "urgent": false}, {"company": "יזמות ופיתוח בקריות", "conf": "haifa", "created": 1798008200000, "email": "", "followup": "", "id": "L009", "interest": "", "name": "משה", "next": "פולו אפ", "notes": "", "owner": "TREEDIS", "phone": "", "potential": "", "role": "", "status": "quote", "updated": 1798366420451, "urgent": false}, {"company": "סולם יעקב", "conf": "haifa", "created": 1798008290000, "email": "", "followup": "", "id": "L010", "interest": "", "name": "ליעד", "next": "פולו אפ", "notes": "לא ענה עדיין להודעה", "owner": "ארזי", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366427461, "urgent": false}, {"company": "שתית", "conf": "haifa", "created": 1798008289000, "email": "", "followup": "", "id": "L011", "interest": "", "name": "שחר", "next": "פולו אפ", "notes": "לא ענתה עדיין להודעה", "owner": "ארזי", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366430070, "urgent": false}, {"company": "", "conf": "haifa", "created": 1798008288000, "email": "", "followup": "", "id": "L012", "interest": "דובאי", "name": "דניאל ואביטל", "next": "פולו אפ", "notes": "אשמח למספר שלו", "owner": "ארזי", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366300000, "urgent": false}, {"company": "סלע בינוי", "conf": "haifa", "created": 1798008287000, "email": "", "followup": "", "id": "L013", "interest": "", "name": "תומר", "next": "פולו אפ", "notes": "לא ענו עדיין להודעה", "owner": "ארזי", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366444313, "urgent": false}, {"company": "ציפיה יזמות", "conf": "haifa", "created": 1798008286000, "email": "", "followup": "", "id": "L014", "interest": "", "name": "ארתור", "next": "פולו אפ", "notes": "לא ענתה", "owner": "ארזי", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366452092, "urgent": false}, {"company": "ניסן בן שושן נכסים", "conf": "haifa", "created": 1798008285000, "email": "", "followup": "", "id": "L015", "interest": "", "name": "ניסן בן שושן", "next": "פולו אפ", "notes": "", "owner": "TREEDIS", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366414860, "urgent": false}, {"company": "טריו", "conf": "haifa", "created": 1798008284000, "email": "", "followup": "", "id": "L016", "interest": "", "name": "אמיר רז", "next": "פולו אפ", "notes": "", "owner": "TREEDIS", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366418325, "urgent": false}, {"company": "", "conf": "rehovot", "created": 1798008300000, "email": "", "followup": "", "id": "L017", "interest": "", "name": "יואל שפריצר", "next": "פולו אפ", "notes": "", "owner": "TREEDIS", "phone": "", "potential": "", "role": "", "status": "quote", "updated": 1798366386883, "urgent": false}, {"company": "רמי דבש", "conf": "tlv", "created": 1798366299000, "email": "", "followup": "", "id": "L018", "interest": "", "name": "רייק", "next": "", "notes": "", "owner": "TREEDIS", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366458485, "urgent": false}, {"company": "", "conf": "tlv", "created": 1798366298000, "email": "", "followup": "", "id": "L019", "interest": "", "name": "עומר מכלוף", "next": "", "notes": "", "owner": "TREEDIS", "phone": "", "potential": "", "role": "", "status": "quote", "updated": 1798366300000, "urgent": false}, {"company": "", "conf": "tlv", "created": 1798366297000, "email": "", "followup": "", "id": "L020", "interest": "", "name": "מצלוואי", "next": "", "notes": "", "owner": "אוריאל", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366463241, "urgent": false}, {"company": "", "conf": "tlv", "created": 1798366296000, "email": "", "followup": "", "id": "L021", "interest": "", "name": "אדם שוסטר", "next": "", "notes": "", "owner": "אוריאל", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366465438, "urgent": false}, {"company": "", "conf": "tlv", "created": 1798366295000, "email": "", "followup": "", "id": "L022", "interest": "", "name": "שלום את נתן", "next": "", "notes": "מחכים לתאריכים", "owner": "ארזי", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366300000, "urgent": false}, {"company": "", "conf": "tlv", "created": 1798366294000, "email": "", "followup": "2027-01-15", "id": "L023", "interest": "", "name": "אקו סיטי", "next": "", "notes": "באמצע ינואר", "owner": "ארזי", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366300000, "urgent": false}, {"company": "", "conf": "tlv", "created": 1798366293000, "email": "", "followup": "", "id": "L024", "interest": "", "name": "קרסו נדל״ן", "next": "", "notes": "ארזי מטפל", "owner": "ארזי", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366300000, "urgent": false}, {"company": "", "conf": "tlv", "created": 1798366292000, "email": "", "followup": "", "id": "L025", "interest": "", "name": "מגן הנדסה", "next": "", "notes": "מחכים לתאריך", "owner": "ארזי", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366300000, "urgent": false}, {"company": "", "conf": "tlv", "created": 1798366291000, "email": "", "followup": "", "id": "L026", "interest": "", "name": "רכסים", "next": "", "notes": "מחכים לתאריך", "owner": "ארזי", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366300000, "urgent": false}, {"company": "", "conf": "tlv", "created": 1798366290000, "email": "", "followup": "", "id": "L027", "interest": "", "name": "אורנה גרופית", "next": "", "notes": "", "owner": "עופר", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366470489, "urgent": false}, {"company": "", "conf": "tlv", "created": 1798366289000, "email": "", "followup": "", "id": "L028", "interest": "", "name": "רז שרייבר", "next": "", "notes": "", "owner": "עופר", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366472109, "urgent": false}, {"company": "", "conf": "tlv", "created": 1798366288000, "email": "", "followup": "", "id": "L029", "interest": "", "name": "קבוצת הורוביץ", "next": "", "notes": "", "owner": "נועה", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798366474067, "urgent": false}, {"company": "", "conf": "tlv", "created": 1798366700000, "email": "", "followup": "", "id": "L030", "interest": "", "name": "רמי צרפתי", "next": "", "notes": "", "owner": "TREEDIS", "phone": "", "potential": "", "role": "", "status": "wait", "updated": 1798366700000, "urgent": false}, {"company": "", "conf": "tlv", "created": 1798366699000, "email": "", "followup": "", "id": "L031", "interest": "דובאי", "name": "דניאל ואביטל כהן", "next": "", "notes": "", "owner": "TREEDIS", "phone": "", "potential": "", "role": "", "status": "wait", "updated": 1798366700000, "urgent": false}, {"company": "סיוון גרופ", "conf": "haifa", "created": 1798558800000, "email": "", "followup": "", "id": "L032", "interest": "", "name": "אסף", "next": "", "notes": "", "owner": "TREEDIS", "phone": "", "potential": "", "role": "", "status": "quote", "updated": 1798559000000, "urgent": false}, {"company": "קבוצת צמרת", "conf": "tlv", "created": 1798558799000, "email": "", "followup": "", "id": "L033", "interest": "", "name": "ארי", "next": "", "notes": "", "owner": "TREEDIS", "phone": "", "potential": "", "role": "", "status": "quote", "updated": 1798559000000, "urgent": false}, {"company": "ארץ תקווה", "conf": "tlv", "created": 1798558798000, "email": "", "followup": "", "id": "L034", "interest": "", "name": "מנחם", "next": "", "notes": "נשלח רפרנס", "owner": "TREEDIS", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798559000000, "urgent": false}, {"company": "שפי", "conf": "haifa", "created": 1798558797000, "email": "", "followup": "", "id": "L035", "interest": "", "name": "נמרוד", "next": "", "notes": "", "owner": "TREEDIS", "phone": "", "potential": "", "role": "", "status": "meet", "updated": 1798559000000, "urgent": false}, {"company": "שובל", "conf": "haifa", "created": 1798558796000, "email": "", "followup": "", "id": "L036", "interest": "", "name": "רעות", "next": "", "notes": "", "owner": "לירז", "phone": "", "potential": "", "role": "", "status": "meet", "updated": 1798559000000, "urgent": false}, {"company": "אגורים", "conf": "haifa", "created": 1798558795000, "email": "", "followup": "", "id": "L037", "interest": "", "name": "בר", "next": "", "notes": "לחזור אליו", "owner": "TREEDIS", "phone": "", "potential": "", "role": "", "status": "work", "updated": 1798559000000, "urgent": false}], "team": ["TREEDIS", "לירז", "אוריאל", "ארזי", "עופר", "נועה"], "ts": 1798558936189};
+const useSeed = () => { let lts = 0; try { lts = (JSON.parse(localStorage.getItem(LKEY) || "{}").ts) || 0; } catch (e) {} localLoad(); if (!leads.size || (SEED.ts || 0) > lts) { leads = new Map(SEED.leads.map(l => [l.id, l])); team = [...SEED.team]; } readonly = false; db = null; live = false; loaded = true; clearTimeout(timer); render(); };
+async function run(fn) { if (readonly) { toast("השינוי לא נשמר: עדיין לא חובר מסד נתונים ב־Vercel (Storage → Upstash)"); setTimeout(pull, 300); return; } busy++; pend++; setSync("warn", "שומר…"); try { await fn(); if (!--pend) setSync("ok", "נשמר · משותף לצוות"); } catch (e) { pend--; if (e.code !== 401) setSync("err", "השמירה נכשלה – בדקו חיבור"); } finally { busy--; } }
+async function saveLead(l) { l.updated = Date.now(); leads.set(l.id, l); render(); if (!db) { localSave(); return; } await run(() => api("POST", { leads: [l] })); }
+async function delLead(id) { leads.delete(id); render(); if (!db) { localSave(); return; } await run(() => api("DELETE", null, "?id=" + encodeURIComponent(id))); }
+async function saveTeam() { render(); if (!db) { localSave(); return; } await run(() => api("POST", { team })); }
+async function pull() {
+  if (busy) return;
+  try { const st = await api("GET"); if (busy) return; if (st.readonly) { if (!loaded) useSeed(); return; } leads = new Map(st.leads.map(l => [l.id, l])); team = st.team || []; db = true; live = true; readonly = !!st.readonly; loaded = true; clearTimeout(timer); if (!pend) setSync("ok", "מחובר · נשמר ומשותף לצוות");
+    if (!$("modal").innerHTML && !(document.activeElement && document.activeElement.matches("select"))) render(); }
+  catch (e) { if (e.code === 401) return; if (!loaded) useSeed(); }
+}
+function askKey() {
+  if ($("k-in")) return;
+  open(`<div class="mh"><div style="flex:1"><h3>כניסת צוות</h3><p>הזינו את סיסמת הצוות כדי לצפות בלידים ולעדכן אותם.</p></div></div>
+    <div class="fd"><label for="k-in">סיסמה</label><input id="k-in" type="password" autocomplete="current-password"></div><div class="err" id="k-err"></div>
+    <div class="ma"><button class="btn pr" type="button" id="k-ok">כניסה</button></div>`, false, "sm");
+  const go = async () => { teamKey = $("k-in").value; try { localStorage.setItem(KEYK, teamKey); } catch (e) {} close(); await pull(); };
+  $("k-ok").onclick = go; $("k-in").onkeydown = e => { if (e.key === "Enter") go(); };
+  setSync("warn", "נדרשת סיסמת צוות");
+}
+/* ---------- derived ---------- */
+const isLate = l => l.followup && l.followup < today() && !["won", "lost"].includes(l.status);
+const isToday = l => l.followup === today() && !["won", "lost"].includes(l.status);
+const needs = l => l.urgent || isLate(l);
+const ownIdx = l => { if (!l.owner) return 1e4; const i = team.indexOf(l.owner); return i < 0 ? 5e3 : i; };
+function filtered(ignoreConf) {
+  const q = norm(ui.q);
+  return [...leads.values()].filter(l =>
+    (ignoreConf || ui.conf === "all" || l.conf === ui.conf) &&
+    (!ui.owner || (ui.owner === "__none" ? !l.owner : l.owner === ui.owner)) &&
+    (!ui.status || l.status === ui.status) && (!ui.pot || l.potential === ui.pot) && (!ui.urg || needs(l)) &&
+    (!q || norm([l.name, l.company, l.role, l.phone, l.email, l.interest, l.notes, l.next, l.owner].join(" ")).includes(q)))
+    .sort((a, b) => (ownIdx(a) - ownIdx(b)) || String(a.owner || "").localeCompare(String(b.owner || ""), "he") || (needs(b) - needs(a)) || (b.created || 0) - (a.created || 0));
+}
+
+/* ---------- render ---------- */
+function render() {
+  const all = [...leads.values()];
+  const scope = ui.conf === "all" ? all : all.filter(l => l.conf === ui.conf);
+  const n = scope.length, cnt = f => scope.filter(f).length;
+  const active = scope.filter(l => l.status !== "lost").length;
+  const progressed = cnt(l => !["new", "wait"].includes(l.status));
+  const pct = n ? Math.round(progressed / n * 100) : 0;
+  const K = [
+    ["סך הלידים", n, "כל הלידים שנאספו", "linear-gradient(90deg,var(--cy),var(--cy2))"],
+    ["בטיפול", cnt(l => l.status === "work"), "סטטוס „בטיפול”", "var(--s-work)"],
+    ["פגישות שנקבעו", cnt(l => ["meet", "quote", "won"].includes(l.status)), "נקבעה פגישה ואילך", "var(--s-meet)"],
+    ["עסקאות שנסגרו", cnt(l => l.status === "won"), "סטטוס „עסקה נסגרה”", "var(--s-won)"],
+    ["התקדמות בטיפול", pct + "%", `${progressed} מתוך ${n} יצאו מ„חדש/ממתין”`, "linear-gradient(90deg,var(--s-new),var(--s-won))"]];
+  $("kpis").innerHTML = K.map(([l, v, s, c], i) => `<div class="kpi" style="--c:${c};animation-delay:${i * 50}ms"><span>${l}</span><b>${v}</b><small>${esc(s)}</small>${i === K.length - 1 ? `<div class="meter"><i style="width:${pct}%"></i></div>` : ""}</div>`).join("");
+
+  const base = filtered(true);
+  $("tabs").innerHTML = [{ k: "all", n: "כלל הלידים" }, ...CONFS].map(c => `<button class="tab${ui.conf === c.k ? " on" : ""}" type="button" role="tab" aria-selected="${ui.conf === c.k}" data-conf="${c.k}">${c.n}${c.d ? ` <small class="d">${c.d}</small>` : ""}<small>${c.k === "all" ? base.length : base.filter(l => l.conf === c.k).length}</small></button>`).join("");
+  document.querySelectorAll("[data-view]").forEach(b => { b.classList.toggle("on", b.dataset.view === ui.view); b.setAttribute("aria-selected", b.dataset.view === ui.view); });
+
+  const owners = [...new Set([...team, ...all.map(l => l.owner).filter(Boolean)])];
+  setOpts($("f-owner"), [["", "כל המטפלים"], ["__none", "ללא שיוך"], ...owners.map(o => [o, o])], ui.owner);
+  setOpts($("f-status"), [["", "כל הסטטוסים"], ...STATUS.map(s => [s.k, s.n])], ui.status);
+  setOpts($("f-pot"), [["", "כל הפוטנציאלים"], ...POT.map(p => [p.k, "פוטנציאל " + p.n])], ui.pot);
+  $("f-urg").classList.toggle("on", ui.urg); $("f-urg").setAttribute("aria-pressed", ui.urg);
+
+  const rows = filtered(false);
+  const nUrg = rows.filter(needs).length;
+  $("cntline").innerHTML = loaded ? `מוצגים <b>${rows.length}</b> לידים${nUrg ? ` · <span style="color:var(--red);font-weight:700">${nUrg} דורשים טיפול דחוף</span>` : ""}` : "";
+  const v = $("view");
+  if (!loaded) { v.innerHTML = `<div class="tbl-wrap"><div class="empty"><b>טוען לידים…</b>מתחבר למסד הנתונים המשותף</div></div>`; return; }
+  if (!all.length) { v.innerHTML = `<div class="tbl-wrap"><div class="empty"><b>עוד אין לידים במערכת</b>אפשר להוסיף ליד ידנית, להדביק רשימה כטקסט או לייבא קובץ Excel.<br><button class="btn pr" type="button" data-act="add">ליד חדש</button><button class="btn" type="button" data-act="import">ייבוא לידים</button><button class="btn" type="button" data-act="team">הגדרת מטפלים</button></div></div>`; return; }
+  if (ui.view === "kanban") v.innerHTML = kanban(rows);
+  else if (ui.view === "stats") v.innerHTML = stats(ui.conf === "all" ? all : scope);
+  else if (ui.view === "report") v.innerHTML = report(rows);
+  else v.innerHTML = table(rows, owners);
+}
+function setOpts(sel, opts, val) { const h = opts.map(([k, n]) => `<option value="${esc(k)}"${k === val ? " selected" : ""}>${esc(n)}</option>`).join(""); if (sel.dataset.h !== h) { sel.innerHTML = h; sel.dataset.h = h; } sel.value = val; }
+const statusSel = l => { const s = sOf(l.status); return `<select class="ss" data-set="status" data-id="${esc(l.id)}" aria-label="סטטוס" style="--sb:color-mix(in srgb,var(${s.c}) 14%,#fff);--sc:var(${s.c})">${STATUS.map(x => `<option value="${x.k}"${x.k === s.k ? " selected" : ""}>${x.n}</option>`).join("")}</select>`; };
+const ownerSel = (l, owners) => `<select class="ss ow" data-set="owner" data-id="${esc(l.id)}" aria-label="מטפל"><option value="">— ללא שיוך —</option>${[...new Set([...owners, l.owner].filter(Boolean))].map(o => `<option${o === l.owner ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+const potTag = l => { const p = pOf(l.potential); return p ? `<span class="pot ${p.c}"><i></i>${p.n}</span>` : `<span style="color:var(--mu)">—</span>`; };
+const fuTag = l => l.followup ? `<span class="fu ltr${isLate(l) ? " late" : isToday(l) ? " today" : ""}">${fmtD(l.followup)}</span>` : `<span style="color:var(--mu)">—</span>`;
+function table(rows, owners) {
+  if (!rows.length) return `<div class="tbl-wrap"><div class="empty"><b>לא נמצאו לידים</b>נסו לשנות את החיפוש או את הסינון.</div></div>`;
+  const groups = [...CONFS, { k: "", n: "ללא כנס", d: "" }].filter(c => ui.conf === "all" || c.k === ui.conf)
+    .map(c => ({ c, it: rows.filter(l => (l.conf || "") === c.k) })).filter(g => g.c.k || g.it.length);
+  return groups.map((g, gi) => `<section class="grp" style="animation-delay:${gi * 80}ms"><div class="grp-h"><h2>${esc(g.c.n)}</h2>${g.c.d ? `<span class="dt">${g.c.d}</span>` : ""}<span class="c"><b>${g.it.length}</b> לידים</span></div>
+  ${g.it.length ? `<div class="tbl-wrap"><table><thead><tr><th></th><th>שם הליד</th><th>אחראי</th><th>סטטוס</th></tr></thead><tbody>${g.it.map((l, i) => `
+  <tr data-open="${esc(l.id)}" class="${needs(l) ? "urg" : ""}${i && (g.it[i - 1].owner || "") !== (l.owner || "") ? " og" : ""}" style="animation-delay:${Math.min(i, 20) * 25}ms">
+    <td><button class="flag${l.urgent ? " on" : ""}" type="button" data-urg="${esc(l.id)}" title="סימון כדחוף" aria-label="דחוף" aria-pressed="${!!l.urgent}">🔥</button></td>
+    <td class="nm"><b>${esc(l.name || l.company || "ללא שם")}</b><small>${esc([l.name ? (l.company || l.interest || l.role || "") : "", l.notes].filter(Boolean).join(" · "))}</small></td>
+    <td class="ow">${ownerSel(l, owners)}</td><td class="stt">${statusSel(l)}</td>
+  </tr>`).join("")}</tbody></table></div>` : `<div class="tbl-wrap"><div class="empty" style="padding:22px">${ui.q || ui.owner || ui.status || ui.pot || ui.urg ? "אין לידים שמתאימים לסינון." : "עוד אין לידים מהכנס הזה."}</div></div>`}</section>`).join("");
+}
+function kanban(rows) {
+  return `<div class="kb">${STATUS.map(s => { const it = rows.filter(l => (l.status || "new") === s.k); return `<section class="col" data-drop="${s.k}" style="--sc:var(${s.c})"><div class="col-h"><i></i>${s.n}<b>${it.length}</b></div>
+  ${it.map(l => `<article class="kc${needs(l) ? " urg" : ""}" draggable="true" data-drag="${esc(l.id)}" data-open="${esc(l.id)}" tabindex="0"><b>${needs(l) ? "🔥 " : ""}${esc(l.name || "ללא שם")}</b><small>${esc([l.company || l.interest, l.role].filter(Boolean).join(" · "))}</small>
+    <div class="meta">${potTag(l)}<span>${esc(cOf(l.conf)?.n || "")}</span>${l.owner ? `<span>👤 ${esc(l.owner)}</span>` : ""}${l.followup ? fuTag(l) : ""}</div>${l.next ? `<div class="nx">${esc(l.next)}</div>` : ""}</article>`).join("")}</section>`; }).join("")}</div>`;
+}
+function report(rows) {
+  const ORD = ["won", "quote", "meet", "work", "new", "wait", "lost"];
+  const dated = rows.filter(l => l.followup && !["won", "lost"].includes(l.status)).sort((a, b) => a.followup < b.followup ? -1 : 1);
+  const row = (l, withDate) => `<div class="ri" data-open="${esc(l.id)}">${withDate ? `<span class="dd ltr${isLate(l) ? " fu late" : ""}">${fmtD(l.followup)}</span>` : ""}<div><b>${needs(l) ? "🔥 " : ""}${esc(l.name || l.company)}</b>${l.company || l.interest ? `<small>${esc(l.company || l.interest)}</small>` : ""}</div>
+    <span class="cf">${esc(cOf(l.conf)?.n || "")}</span><span class="ow">👤 ${esc(l.owner || "ללא שיוך")}</span>${withDate ? "" : `<span class="nt">${esc(l.notes || "")}</span><span class="ltr${isLate(l) ? " fu late" : ""}" style="font-size:13px">${l.followup ? fmtD(l.followup) : ""}</span>`}${withDate ? `<span class="nt">${esc(sOf(l.status).n)}${l.notes ? " · " + esc(l.notes) : ""}</span>` : ""}</div>`;
+  const tl = `<div class="tl"><h3>לו״ז פולואפים</h3>${dated.length ? dated.map(l => row(l, true)).join("") : '<p class="note" style="margin:0">עוד לא הוגדרו תאריכי פולואפ. פותחים ליד ומזינים „תאריך פולואפ”, והוא יופיע כאן לפי הסדר.</p>'}</div>`;
+  return `<div class="rp">${tl}${ORD.map((k, gi) => { const s = sOf(k); const it = rows.filter(l => (l.status || "new") === k).sort((a, b) => ownIdx(a) - ownIdx(b) || (b.created || 0) - (a.created || 0)); if (!it.length) return "";
+    return `<section class="rs" style="--sc:var(${s.c});animation-delay:${gi * 60}ms"><div class="rs-h"><i></i><b>${s.n}</b><span>${it.length}</span></div>${it.map(l => row(l, false)).join("")}</section>`; }).join("")}</div>`;
+}
+function bars(title, groups, total) {
+  const max = Math.max(1, ...groups.map(g => g.n));
+  return `<div class="pane"><h3>${title}</h3>${groups.map(g => `<div class="br"><span>${esc(g.label)}</span><div class="tr">${STATUS.map(s => { const c = g.items.filter(l => (l.status || "new") === s.k).length; return c ? `<i style="width:${c / max * 100}%;background:var(${s.c})" title="${s.n}: ${c}"></i>` : ""; }).join("")}</div><b>${g.n}</b></div>`).join("") || '<p class="note">אין נתונים.</p>'}
+  <div class="leg">${STATUS.map(s => `<span><i style="background:var(${s.c})"></i>${s.n}</span>`).join("")}</div></div>`;
+}
+function stats(scope) {
+  const byConf = CONFS.map(c => { const it = scope.filter(l => l.conf === c.k); return { label: c.n + " " + c.d, n: it.length, items: it }; });
+  const ow = [...new Set(scope.map(l => l.owner || ""))].sort((a, b) => !a - !b);
+  const byOwner = ow.map(o => { const it = scope.filter(l => (l.owner || "") === o); return { label: o || "ללא שיוך", n: it.length, items: it }; }).sort((a, b) => b.n - a.n);
+  const byPot = POT.map(p => { const it = scope.filter(l => l.potential === p.k); return { label: "פוטנציאל " + p.n, n: it.length, items: it }; });
+  return `<div class="st">${bars("לפי כנס", byConf)}${bars("לפי מטפל", byOwner)}${bars("לפי פוטנציאל עסקי", byPot)}</div>`;
+}
+
+/* ---------- modals ---------- */
+function toast(x) { $("toast").innerHTML = `<div class="toast" role="status">${esc(x)}</div>`; clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").innerHTML = "", 2600); }
+function close() { $("modal").innerHTML = ""; document.body.style.overflow = ""; }
+function open(html, drawer, cls) {
+  $("modal").innerHTML = `<div class="scrim${drawer ? "" : " c"}"><div class="${drawer ? "drawer" : "modal " + (cls || "")}" role="dialog" aria-modal="true">${html}</div></div>`;
+  document.body.style.overflow = "hidden";
+  const sc = $("modal").firstElementChild;
+  sc.addEventListener("mousedown", e => { if (e.target === sc) close(); });
+  sc.querySelectorAll("[data-x]").forEach(b => b.onclick = close);
+  const f = sc.querySelector("input,select,textarea"); if (f && !drawer) f.focus();
+  return sc;
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("modal").innerHTML) close(); });
+const opt = (arr, val, blank) => (blank ? `<option value="">${blank}</option>` : "") + arr.map(([k, n]) => `<option value="${esc(k)}"${k === val ? " selected" : ""}>${esc(n)}</option>`).join("");
+
+function leadForm(l) {
+  const isNew = !l; l = l || { id: uid(), status: "new", conf: ui.conf !== "all" ? ui.conf : "", potential: "", created: Date.now() };
+  const owners = [...new Set([...team, l.owner].filter(Boolean))];
+  const s = sOf(l.status);
+  const sc = open(`
+    <div class="mh"><div style="flex:1"><h3>${isNew ? "ליד חדש" : esc(l.name || "כרטיס לקוח")}</h3>${isNew ? "" : `<p>${esc([l.company, l.role].filter(Boolean).join(" · "))}</p>`}</div><button class="x" type="button" data-x aria-label="סגירה">×</button></div>
+    ${isNew ? "" : `<div class="card-top"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="ss" style="--sb:color-mix(in srgb,var(${s.c}) 14%,#fff);--sc:var(${s.c});background-image:none;padding:6px 12px">${s.n}</span>${potTag(l)}${l.followup ? `<span>פולואפ: ${fuTag(l)}</span>` : ""}${needs(l) ? '<span style="color:var(--red);font-weight:700">🔥 דורש טיפול דחוף</span>' : ""}</div>
+      <div class="qs">${l.phone ? `<a href="tel:${esc(l.phone.replace(/[^\d+]/g, ""))}">${IC.phone}<span class="ltr" style="border:0;padding:0;background:none">${esc(l.phone)}</span></a>` : ""}${l.email ? `<a href="mailto:${esc(l.email)}">${IC.mail}<span class="ltr" style="border:0;padding:0;background:none">${esc(l.email)}</span></a>` : ""}</div></div>`}
+    <form id="lf" class="grid2" novalidate>
+      <div class="fd"><label for="l-name">שם הליד</label><input id="l-name" value="${esc(l.name)}" autocomplete="off"></div>
+      <div class="fd"><label for="l-company">שם החברה / היזם</label><input id="l-company" value="${esc(l.company)}"></div>
+      <div class="fd"><label for="l-role">תפקיד</label><input id="l-role" value="${esc(l.role)}"></div>
+      <div class="fd"><label for="l-phone">טלפון</label><input id="l-phone" type="tel" dir="ltr" value="${esc(l.phone)}"></div>
+      <div class="fd w"><label for="l-email">כתובת מייל</label><input id="l-email" type="email" dir="ltr" value="${esc(l.email)}"></div>
+      <div class="fd"><label for="l-conf">כנס</label><select id="l-conf">${opt(CONFS.map(c => [c.k, c.n + " · " + c.d]), l.conf, "— בחירה —")}</select></div>
+      <div class="fd"><label for="l-owner">מטפל מטעם Treedis</label><select id="l-owner">${opt(owners.map(o => [o, o]), l.owner, "— ללא שיוך —")}</select></div>
+      <div class="fd"><label for="l-interest">תחום התעניינות</label><input id="l-interest" value="${esc(l.interest)}" placeholder="לדוגמה: סיור וירטואלי לפרויקט"></div>
+      <div class="fd"><label for="l-potential">פוטנציאל עסקי</label><select id="l-potential">${opt(POT.map(p => [p.k, p.n]), l.potential, "— לא הוגדר —")}</select></div>
+      <div class="fd"><label for="l-status">סטטוס טיפול</label><select id="l-status">${opt(STATUS.map(x => [x.k, x.n]), l.status)}</select></div>
+      <div class="fd"><label for="l-followup">תאריך פולואפ</label><input id="l-followup" type="date" value="${esc(l.followup)}"></div>
+      <div class="fd w"><label for="l-next">הפעולה הבאה הנדרשת</label><input id="l-next" value="${esc(l.next)}" placeholder="לדוגמה: לשלוח הצעת מחיר"></div>
+      <div class="fd w"><label for="l-notes">הערות</label><textarea id="l-notes">${esc(l.notes)}</textarea></div>
+      <label class="chip${l.urgent ? " on" : ""}" style="width:max-content" id="l-urgw"><input type="checkbox" id="l-urgent" ${l.urgent ? "checked" : ""} style="width:18px;height:18px;accent-color:var(--red)"> 🔥 דורש טיפול דחוף</label>
+    </form>
+    <div class="err" id="l-err"></div>
+    <div class="ma"><button class="btn pr" type="button" id="l-ok">${isNew ? "הוספת הליד" : "שמירת שינויים"}</button><button class="btn" type="button" data-x>ביטול</button><span class="sp"></span>${isNew ? "" : `<button class="btn" type="button" id="l-del" style="color:var(--red)">מחיקה</button>`}</div>
+    ${isNew ? "" : `<p class="meta2">נוצר ${new Date(l.created || Date.now()).toLocaleString("he-IL")} · עודכן ${new Date(l.updated || Date.now()).toLocaleString("he-IL")}</p>`}`, !isNew);
+  $("l-urgent").onchange = e => $("l-urgw").classList.toggle("on", e.target.checked);
+  $("lf").onsubmit = e => e.preventDefault();
+  $("l-ok").onclick = () => {
+    const g = id => $("l-" + id).value.trim();
+    const row = { ...l };
+    ["name", "company", "role", "phone", "email", "conf", "owner", "interest", "potential", "status", "followup", "next", "notes"].forEach(k => row[k] = g(k));
+    row.urgent = $("l-urgent").checked;
+    if (!row.name && !row.company) { $("l-err").textContent = "יש להזין לפחות שם ליד או שם חברה."; return; }
+    if (row.email && !/^\S+@\S+\.\S+$/.test(row.email)) { $("l-err").textContent = "כתובת המייל לא נראית תקינה."; return; }
+    close(); saveLead(row); toast(isNew ? "הליד נוסף" : "השינויים נשמרו");
+  };
+  if (!isNew) $("l-del").onclick = () => confirmDel(l);
+}
+function confirmDel(l) {
+  open(`<div class="mh"><h3>מחיקת ליד</h3><button class="x" type="button" data-x aria-label="סגירה">×</button></div><p style="margin:0;color:var(--mu)">למחוק את ${esc(l.name || l.company)}? הפעולה תמחק את הליד לכל חברי הצוות.</p>
+    <div class="ma"><button class="btn dg" type="button" id="d-ok">מחיקה</button><button class="btn" type="button" data-x>ביטול</button></div>`, false, "sm");
+  $("d-ok").onclick = () => { close(); delLead(l.id); toast("הליד נמחק"); };
+}
+function teamForm() {
+  const draw = () => {
+    const c = n => [...leads.values()].filter(l => l.owner === n).length;
+    $("t-list").innerHTML = team.length ? team.map((n, i) => `<div class="team-row"><b>${esc(n)}</b><small>${c(n)} לידים</small><button class="x" type="button" data-rm="${i}" aria-label="הסרת ${esc(n)}" style="color:var(--red)">×</button></div>`).join("") : '<p class="note">עוד לא הוגדרו מטפלים.</p>';
+  };
+  open(`<div class="mh"><div style="flex:1"><h3>מטפלים מטעם Treedis</h3><p>הרשימה שממנה משייכים לידים. הסרת מטפל לא משנה לידים שכבר שויכו אליו.</p></div><button class="x" type="button" data-x aria-label="סגירה">×</button></div>
+    <div style="display:flex;gap:8px"><div class="fd" style="flex:1"><input id="t-new" placeholder="שם המטפל" aria-label="שם המטפל"></div><button class="btn pr" type="button" id="t-add">הוספה</button></div>
+    <div id="t-list" style="margin-top:10px"></div><div class="ma"><button class="btn" type="button" data-x>סגירה</button></div>`, false, "sm");
+  draw();
+  const add = () => { const v = $("t-new").value.trim(); if (!v || team.includes(v)) return; team = [...team, v]; $("t-new").value = ""; draw(); saveTeam(); };
+  $("t-add").onclick = add; $("t-new").onkeydown = e => { if (e.key === "Enter") add(); };
+  $("t-list").onclick = e => { const b = e.target.closest("[data-rm]"); if (!b) return; team = team.filter((_, i) => i !== +b.dataset.rm); draw(); saveTeam(); };
+}
+
+/* ---------- import ---------- */
+let imp = { rows: [], head: [], map: [] };
+const matchStatus = v => { const n = norm(v); if (!n) return ""; const s = STATUS.find(x => norm(x.n) === n || n.includes(norm(x.n)) || x.k === n); if (s) return s.k;
+  if (/פגיש|meet/.test(n)) return "meet"; if (/הצע|quote/.test(n)) return "quote"; if (/נסגר|won|closed/.test(n)) return "won"; if (/לא רלוונט|lost|irrelevant/.test(n)) return "lost"; if (/טיפול|progress/.test(n)) return "work"; if (/ממתין|wait/.test(n)) return "wait"; return "new"; };
+const matchPot = v => { const n = norm(v); if (!n) return ""; if (/גבוה|high|חם|a$/.test(n)) return "high"; if (/בינונ|mid|med|b$/.test(n)) return "mid"; if (/נמוך|low|c$/.test(n)) return "low"; return ""; };
+const matchConf = v => { const n = norm(v); if (!n) return ""; if (/רחובות|rehovot/.test(n)) return "rehovot"; if (/חיפה|haifa/.test(n)) return "haifa"; if (/תל אביב|ת"א|תא|tel aviv|tlv/.test(n)) return "tlv"; return ""; };
+const toDate = v => { if (v == null || v === "") return ""; if (typeof v === "number" && v > 30000 && v < 80000) { const d = new Date(Math.round((v - 25569) * 864e5)); return d.toISOString().slice(0, 10); }
+  const s = String(v).trim(); let m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s); if (m) return `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
+  m = /^(\d{1,2})[./-](\d{1,2})(?:[./-](\d{2,4}))?/.exec(s); if (m) { let y = m[3] ? (m[3].length === 2 ? "20" + m[3] : m[3]) : String(new Date().getFullYear()); return `${y}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`; } return ""; };
+function guessMap(head) { return head.map(h => { const n = norm(h); for (const [k, arr] of Object.entries(SYN)) if (arr.some(a => norm(a) === n)) return k; for (const [k, arr] of Object.entries(SYN)) if (arr.some(a => norm(a).length > 2 && n.includes(norm(a)))) return k; return ""; }); }
+function parseText(t) {
+  const lines = t.split(/\r?\n/).filter(x => x.trim());
+  if (!lines.length) return { head: [], rows: [] };
+  const delim = lines[0].includes("\t") ? "\t" : (lines.filter(x => x.split(",").length > 2).length > lines.length * .6 ? "," : null);
+  if (delim) {
+    const cells = lines.map(x => x.split(delim).map(c => c.trim().replace(/^"|"$/g, "")));
+    const hm = guessMap(cells[0]); const hasHead = hm.filter(Boolean).length >= 2;
+    return hasHead ? { head: cells[0], rows: cells.slice(1) } : { head: cells[0].map((_, i) => "עמודה " + (i + 1)), rows: cells, autoMap: true };
+  }
+  const head = ["שם", "חברה", "טלפון", "מייל", "הערות"];
+  const rows = lines.map(line => {
+    const email = (line.match(/[\w.+-]+@[\w-]+\.[\w.]+/) || [""])[0];
+    const phone = (line.replace(email, "").match(/\+?\d[\d\s-]{7,}\d/) || [""])[0];
+    const rest = line.replace(email, "").replace(phone, "").split(/\s[-–|]\s|[,|;]/).map(x => x.trim()).filter(Boolean);
+    return [rest[0] || "", rest[1] || "", phone.replace(/\s/g, ""), email, rest.slice(2).join(" · ")];
+  });
+  return { head, rows };
+}
+function autoMapCells(rows) { const n = Math.max(...rows.map(r => r.length)); return Array.from({ length: n }, (_, i) => { const col = rows.map(r => r[i] || ""); if (col.some(v => /@/.test(v))) return "email"; if (col.filter(v => /^\+?[\d\s-]{8,}$/.test(v)).length > col.length / 2) return "phone"; return i === 0 ? "name" : i === 1 ? "company" : ""; }); }
+function importForm() {
+  imp = { rows: [], head: [], map: [] };
+  const sc = open(`<div class="mh"><div style="flex:1"><h3>ייבוא לידים</h3><p>הדביקו רשימה כטקסט חופשי או העלו קובץ Excel / CSV. המערכת תזהה את העמודות ותתאים אותן לשדות.</p></div><button class="x" type="button" data-x aria-label="סגירה">×</button></div>
+    <div class="imp-tabs" role="tablist"><button class="tab on" type="button" data-it="text">טקסט חופשי</button><button class="tab" type="button" data-it="file">קובץ Excel / CSV</button></div>
+    <div id="it-text"><div class="fd"><label for="i-text">הדבקת לידים (שורה לכל ליד, או טבלה שהועתקה מ־Excel)</label><textarea id="i-text" style="min-height:150px" placeholder="לדוגמה: ישראל ישראלי - חברת הבנייה - 050-0000000 - israel@example.com"></textarea></div>
+      <div class="ma" style="margin-top:8px"><button class="btn" type="button" id="i-parse">זיהוי שדות</button><button class="btn" type="button" id="i-ai" hidden>✨ זיהוי חכם עם Claude</button><span class="note" id="i-ainote"></span></div></div>
+    <div id="it-file" hidden><label class="drop" id="i-drop"><b>גררו לכאן קובץ, או לחצו לבחירה</b>xlsx, xls, csv<input type="file" id="i-file" accept=".xlsx,.xls,.csv,.tsv,.txt" hidden></label></div>
+    <div id="i-res"></div>`, false);
+  sc.querySelectorAll("[data-it]").forEach(b => b.onclick = () => { sc.querySelectorAll("[data-it]").forEach(x => x.classList.toggle("on", x === b)); $("it-text").hidden = b.dataset.it !== "text"; $("it-file").hidden = b.dataset.it !== "file"; });
+  $("i-parse").onclick = () => { const r = parseText($("i-text").value); if (!r.rows.length) { $("i-res").innerHTML = '<p class="err">לא נמצא טקסט לייבוא.</p>'; return; } imp = { head: r.head, rows: r.rows, map: r.autoMap ? autoMapCells(r.rows) : guessMap(r.head) }; showMap(); };
+  if (sample) { $("i-ai").hidden = false; $("i-ai").onclick = aiParse; }
+  const fi = $("i-file"), dr = $("i-drop");
+  fi.onchange = () => fi.files[0] && readFile(fi.files[0]);
+  dr.addEventListener("dragover", e => { e.preventDefault(); dr.classList.add("over"); });
+  dr.addEventListener("dragleave", () => dr.classList.remove("over"));
+  dr.addEventListener("drop", e => { e.preventDefault(); dr.classList.remove("over"); e.dataTransfer.files[0] && readFile(e.dataTransfer.files[0]); });
+}
+async function aiParse() {
+  const t = $("i-text").value.trim(); if (!t) return;
+  const b = $("i-ai"); b.disabled = true; $("i-ainote").textContent = "Claude מנתח את הרשימה…";
+  try {
+    const keys = FIELDS.filter(f => f[0] !== "urgent").map(f => f[0]);
+    const res = await sample.json(`Extract sales leads from the text below (Hebrew or English). Return ONLY a JSON array of objects with these keys: ${keys.join(", ")}.
+Rules: conf must be one of "rehovot","haifa","tlv" or "". potential one of "high","mid","low" or "". status one of ${STATUS.map(s => `"${s.k}" (${s.n})`).join(", ")}; default "new". followup as YYYY-MM-DD or "". Keep names and free text in their original language. Use "" for unknown fields. Do not invent data.
+TEXT:
+${t.slice(0, 20000)}`, { modelTier: "default" });
+    const arr = Array.isArray(res) ? res : (res && Array.isArray(res.leads) ? res.leads : []);
+    if (!arr.length) throw new Error("empty");
+    imp = { head: keys.map(k => FIELDS.find(f => f[0] === k)[1]), rows: arr.map(o => keys.map(k => String(o?.[k] ?? ""))), map: keys };
+    $("i-ainote").textContent = ""; showMap();
+  } catch (e) { $("i-ainote").textContent = e && e.code === "rate_limited" ? "יותר מדי בקשות, נסו שוב בעוד רגע." : "הזיהוי החכם לא הצליח. נסו את „זיהוי שדות”."; }
+  b.disabled = false;
+}
+async function readFile(f) {
+  $("i-res").innerHTML = '<p class="note">קורא את הקובץ…</p>';
+  try {
+    if (/\.(csv|tsv|txt)$/i.test(f.name) && !window.XLSX) { const r = parseText(await f.text()); imp = { head: r.head, rows: r.rows, map: guessMap(r.head) }; return showMap(); }
+    if (!window.XLSX) throw new Error("no lib");
+    const wb = XLSX.read(await f.arrayBuffer(), { type: "array" });
+    const ws = wb.Sheets[wb.SheetNames[0]];
+    const aoa = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: "" }).filter(r => r.some(c => String(c).trim()));
+    let hi = aoa.findIndex(r => guessMap(r.map(String)).filter(Boolean).length >= 2); if (hi < 0) hi = 0;
+    imp = { head: aoa[hi].map(String), rows: aoa.slice(hi + 1), map: guessMap(aoa[hi].map(String)) };
+    showMap();
+  } catch (e) { $("i-res").innerHTML = '<p class="err">לא הצלחנו לקרוא את הקובץ. נסו לשמור אותו כ־xlsx או CSV, או להעתיק את הטבלה ולהדביק כטקסט.</p>'; }
+}
+function showMap() {
+  const owners = team;
+  $("i-res").innerHTML = `<h4 style="margin:16px 0 4px">התאמת עמודות לשדות <span class="note">(${imp.rows.length} שורות)</span></h4>
+    <div class="map">${imp.head.map((h, i) => `<div class="fd"><label>${esc(h || "עמודה " + (i + 1))}</label><select data-mapi="${i}">${opt(FIELDS.map(f => [f[0], f[1]]), imp.map[i], "— לא לייבא —")}</select></div>`).join("")}</div>
+    <div class="grid2"><div class="fd"><label for="i-conf">כנס ברירת מחדל (כשאין בעמודה)</label><select id="i-conf">${opt(CONFS.map(c => [c.k, c.n]), ui.conf !== "all" ? ui.conf : "", "— ללא —")}</select></div>
+    <div class="fd"><label for="i-owner">מטפל ברירת מחדל</label><select id="i-owner">${opt(owners.map(o => [o, o]), "", "— ללא שיוך —")}</select></div></div>
+    <div class="prev scroll" style="margin-top:12px" id="i-prev"></div>
+    <div class="ma"><button class="btn pr" type="button" id="i-go">ייבוא ${imp.rows.length} לידים</button><button class="btn" type="button" data-x>ביטול</button><span class="note" id="i-prog"></span></div>`;
+  $("i-res").querySelectorAll("[data-x]").forEach(b => b.onclick = close);
+  const prev = () => { const L = build().slice(0, 8); $("i-prev").innerHTML = `<table><thead><tr>${["שם", "חברה", "טלפון", "מייל", "כנס", "סטטוס", "פוטנציאל"].map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${L.map(l => `<tr><td>${esc(l.name)}</td><td>${esc(l.company)}</td><td class="ltr">${esc(l.phone)}</td><td class="ltr">${esc(l.email)}</td><td>${esc(cOf(l.conf)?.n || "")}</td><td>${sOf(l.status).n}</td><td>${esc(pOf(l.potential)?.n || "")}</td></tr>`).join("")}</tbody></table>`; };
+  $("i-res").querySelectorAll("[data-mapi]").forEach(s => s.onchange = () => { imp.map[+s.dataset.mapi] = s.value; prev(); });
+  $("i-conf").onchange = prev; $("i-owner").onchange = prev; prev();
+  $("i-go").onclick = async () => {
+    const L = build().filter(l => l.name || l.company || l.phone || l.email);
+    if (!L.length) { $("i-prog").textContent = "לא נמצאו שורות עם שם, חברה, טלפון או מייל."; return; }
+    $("i-go").disabled = true;
+    if (!db) { L.forEach(l => leads.set(l.id, l)); localSave(); close(); render(); toast(`יובאו ${L.length} לידים`); return; }
+    let ok = 0;
+    for (let i = 0; i < L.length; i += 200) { const part = L.slice(i, i + 200); try { await api("POST", { leads: part }); part.forEach(l => leads.set(l.id, l)); ok += part.length; } catch (e) {} $("i-prog").textContent = `נשמרו ${ok} מתוך ${L.length}…`; }
+    close(); render(); toast(ok === L.length ? `יובאו ${ok} לידים` : `יובאו ${ok} מתוך ${L.length} – חלק נכשלו`);
+  };
+}
+function build() {
+  const dc = $("i-conf").value, dow = $("i-owner").value, now = Date.now();
+  return imp.rows.map((r, j) => {
+    const l = { id: uid() + j, status: "new", created: now, updated: now };
+    imp.map.forEach((k, i) => { if (!k) return; const v = r[i]; const s = String(v ?? "").trim();
+      if (k === "status") l.status = matchStatus(s) || "new"; else if (k === "potential") l.potential = matchPot(s); else if (k === "conf") l.conf = matchConf(s);
+      else if (k === "followup") l.followup = toDate(v); else if (k === "urgent") l.urgent = /^(כן|v|✓|true|1|yes|x|דחוף)$/i.test(s);
+      else l[k] = l[k] ? l[k] + " · " + s : s; });
+    if (!l.conf) l.conf = dc; if (!l.owner) l.owner = dow; return l;
+  });
+}
+
+/* ---------- csv ---------- */
+async function exportCsv() {
+  const rows = filtered(false);
+  const head = FIELDS.map(f => f[1]);
+  const val = (l, k) => k === "status" ? sOf(l.status).n : k === "potential" ? (pOf(l.potential)?.n || "") : k === "conf" ? (cOf(l.conf)?.n || "") : k === "urgent" ? (needs(l) ? "כן" : "") : k === "followup" ? fmtD(l.followup) : (l[k] || "");
+  const q = v => { const s = String(v).replace(/"/g, '""'); return /[",\n\r]/.test(s) || /^[=+\-@]/.test(s) ? `"${/^[=+\-@]/.test(s) ? "'" : ""}${s}"` : s; };
+  const csv = "\ufeff" + [head, ...rows.map(l => FIELDS.map(f => val(l, f[0])))].map(r => r.map(q).join(",")).join("\r\n");
+  const name = `NadlanNation-leads-${ui.conf === "all" ? "all" : ui.conf}-${today()}.csv`;
+  if (dl) { try { await dl.save({ filename: name, data: csv }); toast(`יוצאו ${rows.length} לידים`); return; } catch (e) { if (e && e.code === "declined") return; } }
+  try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); toast(`יוצאו ${rows.length} לידים`); }
+  catch (e) { toast("לא ניתן להוריד קובץ בתצוגה הזו"); }
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e => {
+  const t = e.target;
+  const urg = t.closest("[data-urg]"); if (urg) { e.stopPropagation(); const l = leads.get(urg.dataset.urg); if (l) saveLead({ ...l, urgent: !l.urgent }); return; }
+  if (t.closest("select")) return;
+  const c = t.closest("[data-conf]"); if (c) { ui.conf = c.dataset.conf; remember(); render(); return; }
+  const v = t.closest("[data-view]"); if (v) { ui.view = v.dataset.view; remember(); render(); return; }
+  const a = t.closest("[data-act]"); if (a) { ({ add: () => leadForm(), import: importForm, team: teamForm })[a.dataset.act](); return; }
+  const o = t.closest("[data-open]"); if (o && !$("modal").innerHTML) { const l = leads.get(o.dataset.open); if (l) leadForm(l); }
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches?.(".kc")) { const l = leads.get(e.target.dataset.open); if (l) leadForm(l); } });
+document.addEventListener("change", e => { const s = e.target.closest("[data-set]"); if (!s) return; const l = leads.get(s.dataset.id); if (!l) return; saveLead({ ...l, [s.dataset.set]: s.value }); toast(s.dataset.set === "status" ? "הסטטוס עודכן" : "השיוך עודכן"); });
+let dragId = null;
+document.addEventListener("dragstart", e => { const k = e.target.closest?.("[data-drag]"); if (k) { dragId = k.dataset.drag; e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", dragId); } catch (x) {} } });
+document.addEventListener("dragover", e => { const c = e.target.closest?.("[data-drop]"); if (c && dragId) { e.preventDefault(); document.querySelectorAll(".col.over").forEach(x => x !== c && x.classList.remove("over")); c.classList.add("over"); } });
+document.addEventListener("drop", e => { const c = e.target.closest?.("[data-drop]"); if (!c || !dragId) return; e.preventDefault(); const l = leads.get(dragId); dragId = null; if (l && l.status !== c.dataset.drop) { saveLead({ ...l, status: c.dataset.drop }); toast("הועבר ל„" + sOf(c.dataset.drop).n + "”"); } else render(); });
+document.addEventListener("dragend", () => { dragId = null; document.querySelectorAll(".col.over").forEach(x => x.classList.remove("over")); });
+function remember() { try { localStorage.setItem("nn-ui", JSON.stringify({ view: ui.view, conf: ui.conf })); } catch (e) {} }
+$("q").addEventListener("input", e => { ui.q = e.target.value; render(); });
+$("f-owner").onchange = e => { ui.owner = e.target.value; render(); };
+$("f-status").onchange = e => { ui.status = e.target.value; render(); };
+$("f-pot").onchange = e => { ui.pot = e.target.value; render(); };
+$("f-urg").onclick = () => { ui.urg = !ui.urg; render(); };
+$("f-clear").onclick = () => { Object.assign(ui, { q: "", owner: "", status: "", pot: "", urg: false }); $("q").value = ""; render(); };
+$("b-add").onclick = () => leadForm();
+$("b-file").onclick = () => {
+  const data = JSON.stringify({ leads: [...leads.values()], team, ts: Date.now() }).replace(/</g, "\\u003c");
+  const i = RAW.indexOf("const SEED = "), j = RAW.indexOf(";\nconst useSeed", i);
+  if (i < 0 || j < 0) { toast("לא ניתן ליצור קובץ"); return; }
+  const out = RAW.slice(0, i) + "const SEED = " + data + RAW.slice(j);
+  try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([out], { type: "text/html;charset=utf-8" })); a.download = "index.html"; document.body.appendChild(a); a.click(); a.remove(); toast("הקובץ נשמר – החליפו בו את index.html באתר"); } catch (e) { toast("לא ניתן להוריד קובץ כאן"); }
+}; $("b-import").onclick = importForm; $("b-team").onclick = teamForm; $("b-csv").onclick = exportCsv;
+$("foot").innerHTML = `<span>השינויים נשמרים אוטומטית ומשותפים לצוות.</span><span>סטטוסים: ${STATUS.map(s => `<span style="color:var(${s.c});font-weight:700">●</span> ${s.n}`).join(" &nbsp;")}</span><span>🔥 דחוף = סומן ידנית, או שתאריך הפולואפ עבר</span>`;
+
+/* ---------- boot ---------- */
+render();
+const fallback = () => { if (live) return; localLoad(); loaded = true; setSync("warn", "מצב מקומי – השינויים נשמרים בדפדפן זה בלבד"); render(); };
+const timer = setTimeout(() => { if (!loaded) useSeed(); }, 8000);
+pull();
+setInterval(() => { if (document.visibilityState === "visible") pull(); }, 12000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pull(); });
+}
+</script>
+</body>
+</html>

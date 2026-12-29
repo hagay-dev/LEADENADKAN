@@ -1,0 +1,6 @@
+{
+  "name": "nadlannation-leads",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" }
+}
