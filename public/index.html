@@ -303,34 +303,23 @@ let pend = 0;
 /* Vercel API backend */
 const KEYK = "nn-team-key";
 let teamKey = ""; try { teamKey = localStorage.getItem(KEYK) || ""; } catch (e) {}
-/* Shared storage: kvdb.io bucket (works from any static host, updates for everyone) */
-const KV = "https://kvdb.io/A5ddePyp4hyjQHfMSUP2cD/";
-async function kvList() {
-  const r = await fetch(KV + "?values=true&format=json&t=" + Date.now(), { cache: "no-store" });
-  if (!r.ok) throw new Error("kv " + r.status);
-  const arr = await r.json(); const out = {};
-  (arr || []).forEach(x => { const k = Array.isArray(x) ? x[0] : x.key, v = Array.isArray(x) ? x[1] : x.value; out[k] = v; });
-  return out;
+/* Shared storage: Supabase (Postgres) — every change is saved for everyone */
+const SB = "https://rmvjkiaoxjrzvwrjegxh.supabase.co/rest/v1/";
+const SBK = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJtdmpraWFveGpyenZ3cmplZ3hoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2MTQwNDMsImV4cCI6MjExNDE5MDA0M30.YmdL-AG1adTUFW-smol-B4wUazqPAHvsiENcNnG4T5E";
+async function sb(path, opts = {}) {
+  const r = await fetch(SB + path, { ...opts, cache: "no-store", headers: { apikey: SBK, Authorization: "Bearer " + SBK, "Content-Type": "application/json", ...(opts.headers || {}) } });
+  if (!r.ok) throw new Error("db " + r.status);
+  return r.status === 204 ? null : r.json().catch(() => null);
 }
-async function kvPut(k, v) { const r = await fetch(KV + encodeURIComponent(k), { method: "PUT", body: typeof v === "string" ? v : JSON.stringify(v) }); if (!r.ok) throw new Error("kv " + r.status); }
-async function kvDel(k) { const r = await fetch(KV + encodeURIComponent(k), { method: "DELETE" }); if (!r.ok && r.status !== 404) throw new Error("kv " + r.status); }
+const upsert = (table, rows) => sb(table, { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(rows) });
 async function api(method, body, q) {
   if (method === "GET") {
-    let all = await kvList();
-    if (!all["meta:seeded"]) {
-      for (const l of SEED.leads) await kvPut("lead:" + l.id, l);
-      await kvPut("team", SEED.team); await kvPut("meta:seeded", "1");
-      all = await kvList();
-    }
-    const leadsArr = []; let tm = [];
-    for (const [k, v] of Object.entries(all)) {
-      try { const o = typeof v === "string" ? JSON.parse(v) : v; if (k.startsWith("lead:")) leadsArr.push(o); else if (k === "team") tm = o; } catch (e) {}
-    }
-    return { leads: leadsArr, team: tm };
+    const [rows, cfg] = await Promise.all([sb("leads?select=data"), sb("app_config?select=data&key=eq.team")]);
+    return { leads: (rows || []).map(r => r.data).filter(Boolean), team: (cfg && cfg[0] && cfg[0].data) || [] };
   }
-  if (method === "POST" && body && body.team) { await kvPut("team", body.team); return { ok: true }; }
-  if (method === "POST" && body && body.leads) { for (const l of body.leads) await kvPut("lead:" + l.id, l); return { ok: true }; }
-  if (method === "DELETE") { await kvDel("lead:" + decodeURIComponent((q || "").replace("?id=", ""))); return { ok: true }; }
+  if (method === "POST" && body && body.team) { await upsert("app_config", [{ key: "team", data: body.team, updated_at: new Date().toISOString() }]); return { ok: true }; }
+  if (method === "POST" && body && body.leads) { if (body.leads.length) await upsert("leads", body.leads.map(l => ({ id: l.id, data: l, updated_at: new Date().toISOString() }))); return { ok: true }; }
+  if (method === "DELETE") { const id = decodeURIComponent((q || "").replace("?id=", "")); await sb("leads?id=eq." + encodeURIComponent(id), { method: "DELETE" }); return { ok: true }; }
   throw new Error("bad call");
 }
 let busy = 0, readonly = false;
